@@ -1,0 +1,27 @@
+name: CI - Validación Planet Color
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Verificar sintaxis PHP y estructura del proyecto
+        run: |
+          find src -name "*.php" -exec php -l {} +
+          test -f README.md
+          test -d docs
+          test -d tests
+          echo "Validación CI de Planet Color exitosa"
